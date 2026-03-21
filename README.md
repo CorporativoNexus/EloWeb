@@ -17,7 +17,8 @@ Para que o projeto funcione na sua máquina, siga estes passos:
    - Crie um banco chamado `tcc_db`.
    - Importe o arquivo `Estrutura Banco Doação TCC.sql`.
 
-## 👥 Integrantes
-* [Seu Nome]
-* [Nome do Amigo 1]
-* [Nome do Amigo 2]
+## 👥 Integrantes que codaram o projeto
+* [Matheus Aquino]
+* [Manoel Victor]
+* [Gabriel Eduardo]
+* [Luis Silva]
