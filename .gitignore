@@ -1,0 +1,5 @@
+*.rar
+*.7z
+*.zip
+.vscode/
+node_modules/

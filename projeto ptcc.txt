@@ -1,0 +1,61 @@
+pagina de noticias/campanhas de emergencia, aprovadas pelo admin, como tinha no antigo tcc
+ongs em destaque
+filtrar por causa, recomendados, mais recentes, procurando volutarios
+perfil do usuario
+historico
+favoritos
+
+IDEIA
+
+desafios semanais a famosos engajados, exemplo: desafiamos felipe neto a fazer uma doação, talves possamos colocar metas e desafios, e tendo um rank desses doadores
+:
+
+💡 Ideias de tabelas extras para o TCC
+
+1️⃣ Logs de atividade
+
+Para que serve: Auditoria, rastrear ações de usuários/ONGs (ex.: doações feitas, notícias criadas, denúncias enviadas)
+
+Campos principais: usuario_id ou ong_id, acao, descricao, data_hora
+
+Benefício: Sistema profissional e seguro, mostra histórico de ações
+
+2️⃣ Notificações
+
+Para que serve: Avisar usuários/ONGs sobre acontecimentos importantes
+
+Notícias aprovadas/rejeitadas
+
+Denúncias respondidas
+
+Doações recebidas
+
+Campos principais: usuario_id ou ong_id, tipo, mensagem, lida
+
+Benefício: Facilita painel de notificações, experiência do usuário mais completa
+
+3️⃣ Campanhas ou eventos
+
+Para que serve: Organizar doações e notícias por campanhas específicas
+
+Ex.: “Arrecadação de Inverno”, “Doação de Alimentos Urgente”
+
+Campos principais: titulo, descricao, data_inicio, data_fim, meta_doacao, total_arrecadado, status
+
+Relacionamentos:
+
+Noticia → campaign_id
+
+DoacaoFisica → campaign_id
+
+Benefício: Estrutura profissional, informações organizadas por campanhas
+
+4️⃣ Categorias de notícias
+
+Para que serve: Filtrar notícias por tema
+
+Ex.: “Educação”, “Saúde”, “Animais”, “Meio ambiente”
+
+Relacionamento: Noticia → categoria_id
+
+Benefício: Feed de notícias mais organizado e fácil de navegar
