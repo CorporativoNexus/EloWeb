@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Projeto TCC - Conexão ONG/Doador
 
@@ -23,3 +24,6 @@ Para que o projeto funcione na sua máquina, siga estes passos:
 * [Manoel Victor]
 * [Gabriel Eduardo]
 * [Luis Silva]
+=======
+# EloWeb
+>>>>>>> cd53660934d7e7cc2774a5758c3d3ea78d7d5086
