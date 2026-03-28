@@ -9,6 +9,7 @@ use App\Models\DoacaoFinanceira;
 use App\Models\DoacaoFisica;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\JsonResponse;
 
 class AdminController extends Controller
 {
@@ -55,37 +56,24 @@ class AdminController extends Controller
         // Doações físicas pendentes de aprovação
         $doacoesFisicasPendentes = DoacaoFisica::where('status_item', 'pendente')->count();
 
-        // Gráfico: ONGs aprovadas por mês (últimos 6 meses)
-        $ongsPorMes = Ong::select(
-            DB::raw("DATE_FORMAT(created_at, '%m/%Y') as mes"),
-            DB::raw('COUNT(*) as total')
-        )
-            ->where('aprovacao', 'aprovada')
-            ->where('created_at', '>=', now()->subMonths(6))
+        // ✅ ONGs por mês
+        $ongsPorMes = Ong::where('status', '1')
+            ->selectRaw("DATE_FORMAT(created_at, '%m/%Y') as mes, COUNT(*) as total")
             ->groupBy('mes')
-            ->orderBy('created_at')
+            ->orderBy('mes')
             ->get();
 
-        // Gráfico: novos usuários por mês (últimos 6 meses)
-        $usuariosPorMes = Usuario::select(
-            DB::raw("DATE_FORMAT(created_at, '%m/%Y') as mes"),
-            DB::raw('COUNT(*) as total')
-        )
-            ->where('tipo_usuario', 'usuario')
-            ->where('created_at', '>=', now()->subMonths(6))
+        // ✅ Usuários por mês
+        $usuariosPorMes = Usuario::selectRaw("DATE_FORMAT(created_at, '%m/%Y') as mes, COUNT(*) as total")
             ->groupBy('mes')
-            ->orderBy('created_at')
+            ->orderBy('mes')
             ->get();
 
-        // Gráfico: valor arrecadado por mês (últimos 6 meses)
-        $arrecadadoPorMes = DoacaoFinanceira::select(
-            DB::raw("DATE_FORMAT(data_doacao, '%m/%Y') as mes"),
-            DB::raw('SUM(valor) as total')
-        )
-            ->where('status', 'confirmada')
-            ->where('data_doacao', '>=', now()->subMonths(6))
+        // ✅ Arrecadação por mês
+        $arrecadadoPorMes = DoacaoFinanceira::where('status', 'aprovada')
+            ->selectRaw("DATE_FORMAT(created_at, '%m/%Y') as mes, SUM(valor) as total")
             ->groupBy('mes')
-            ->orderBy('data_doacao')
+            ->orderBy('mes')
             ->get();
 
         return view('admin.dashboard', compact(
@@ -199,6 +187,42 @@ class AdminController extends Controller
     {
         Usuario::findOrFail($id)->delete();
         return back()->with('success', 'Usuário excluído com sucesso.');
+    }
+
+    public function noticias(Request $request)
+    {
+        $ordem = $request->get('ordem', 'recentes');
+        $query = Noticia::query();
+
+        if ($request->filled('busca'))
+            $query->where('titulo', 'like', '%' . $request->busca . '%');
+
+        if ($request->filled('aprovacao'))
+            $query->where('aprovacao', $request->aprovacao);
+
+        if ($request->filled('tipo'))
+            $query->where('tipo', $request->tipo);
+
+        $query->orderBy('created_at', $ordem === 'antigas' ? 'asc' : 'desc');
+        if ($ordem === 'views')
+            $query->orderBy('views', 'desc');
+
+        return view('admin.noticias', ['noticias' => $query->get(), 'ordem' => $ordem]);
+    }
+
+    public function ongsPorEstado(): JsonResponse
+    {
+        $dados = Ong::query()                // scope de ONGs aprovadas
+            ->whereNotNull('estado')
+            ->selectRaw('estado, COUNT(*) as total')
+            ->groupBy('estado')
+            ->pluck('total', 'estado');             // retorna ['SP' => 12, 'RJ' => 7, ...]
+
+        return response()->json($dados);
+    }
+    public function mapaOngs()
+    {
+        return view('admin.mapaOngs');
     }
 
 }

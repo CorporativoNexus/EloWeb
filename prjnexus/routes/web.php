@@ -104,15 +104,21 @@ Route::middleware(['auth', 'tipo:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/admin/ongs', [AdminController::class, 'ongs'])->name('admin.ongs');
     Route::get('/admin/usuarios', [AdminController::class, 'usuarios'])->name('admin.usuarios');
+    Route::get('/admin/noticias', [AdminController::class, 'noticias'])->name('admin.noticias');
+    Route::get('/admin/mapaOngs', [AdminController::class, 'mapaOngs'])->name('admin.mapaOngs');
 
-    Route::post('/admin/ong/{id}/aprovar',   [AdminController::class, 'aprovarOng'])->name('admin.ong.aprovar');
-    Route::post('/admin/ong/{id}/rejeitar',  [AdminController::class, 'rejeitarOng'])->name('admin.ong.rejeitar');
+    Route::post('/admin/ong/{id}/aprovar', [AdminController::class, 'aprovarOng'])->name('admin.ong.aprovar');
+    Route::post('/admin/ong/{id}/rejeitar', [AdminController::class, 'rejeitarOng'])->name('admin.ong.rejeitar');
     Route::post('/admin/ong/{id}/atualizar', [AdminController::class, 'atualizarOng'])->name('admin.ong.atualizar');
-    Route::post('/admin/ong/{id}/excluir',   [AdminController::class, 'excluirOng'])->name('admin.ong.excluir');
+    Route::post('/admin/ong/{id}/excluir', [AdminController::class, 'excluirOng'])->name('admin.ong.excluir');
 
-    Route::post('/admin/noticia/{id}/aprovar',  [AdminController::class, 'aprovarNoticia'])->name('admin.noticia.aprovar');
+    Route::post('/admin/noticia/{id}/aprovar', [AdminController::class, 'aprovarNoticia'])->name('admin.noticia.aprovar');
     Route::post('/admin/noticia/{id}/rejeitar', [AdminController::class, 'rejeitarNoticia'])->name('admin.noticia.rejeitar');
 
     Route::post('/admin/usuario/{id}/atualizar', [AdminController::class, 'atualizarUsuario'])->name('admin.usuario.atualizar');
-    Route::post('/admin/usuario/{id}/excluir',   [AdminController::class, 'excluirUsuario'])->name('admin.usuario.excluir');
+    Route::post('/admin/usuario/{id}/excluir', [AdminController::class, 'excluirUsuario'])->name('admin.usuario.excluir');
+
+    Route::get('/ongs-por-estado', [AdminController::class, 'ongsPorEstado'])
+        ->name('admin.ongs-por-estado');
+
 });

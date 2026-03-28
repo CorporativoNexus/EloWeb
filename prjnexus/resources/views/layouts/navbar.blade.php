@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELO - Portal de Notícias</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
 
     <style>
         :root {
@@ -18,16 +20,16 @@
             --bg-body: #f1f5f9;
             --white: #ffffff;
             /* Sombras avançadas */
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
-            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
             padding: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
@@ -61,19 +63,10 @@
             box-shadow: var(--shadow-md);
         }
 
-        .logo { 
-            font-size: 22px; 
-            font-weight: 900; 
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: -0.5px;
-        }
-
-        .logo i {
-            font-size: 28px;
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
             filter: drop-shadow(0 4px 6px rgba(0, 86, 179, 0.2));
         }
 
@@ -88,15 +81,17 @@
             gap: 30px;
         }
 
-        .nav-links a { 
-            color: var(--text-muted); 
-            text-decoration: none; 
-            font-weight: 600; 
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
             font-size: 15px;
             position: relative;
         }
 
-        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
 
         /* Linha decorativa no hover */
         .nav-links a::after {
@@ -110,7 +105,9 @@
             transition: width 0.3s;
         }
 
-        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
 
         .nav-auth {
             display: flex;
@@ -125,7 +122,9 @@
             font-size: 14px;
         }
 
-        .btn-login:hover { opacity: 0.7; }
+        .btn-login:hover {
+            opacity: 0.7;
+        }
 
         .btn-signup {
             background: var(--primary);
@@ -185,21 +184,24 @@
         }
 
         /* ALERTAS ESTILIZADOS */
-        .alert-success { 
-            background: #ffffff; 
-            color: #065f46; 
-            padding: 20px; 
-            border-radius: 18px; 
-            margin-bottom: 30px; 
+        .alert-success {
+            background: #ffffff;
+            color: #065f46;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 30px;
             border-left: 6px solid #10b981;
             box-shadow: var(--shadow-md);
-            display: flex; 
-            align-items: center; 
+            display: flex;
+            align-items: center;
             gap: 15px;
             font-weight: 500;
         }
 
-        .alert-success i { font-size: 22px; color: #10b981; }
+        .alert-success i {
+            font-size: 22px;
+            color: #10b981;
+        }
 
         .alert-erro {
             background: #ffffff;
@@ -215,26 +217,47 @@
             font-weight: 500;
         }
 
-        .alert-erro i { font-size: 22px; color: #ef4444; }
+        .alert-erro i {
+            font-size: 22px;
+            color: #ef4444;
+        }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Responsividade */
         @media (max-width: 992px) {
-            .nav-group { gap: 20px; }
-            .nav-links { gap: 15px; }
+            .nav-group {
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
         }
 
         @media (max-width: 768px) {
-            .navbar { width: 95%; padding: 0 15px; }
-            .nav-links { display: none; }
-            .logo span { display: none; }
+            .navbar {
+                width: 95%;
+                padding: 0 15px;
+            }
+
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
+
 <body>
 
     @php
@@ -244,13 +267,13 @@
     @if(!$isAuthPage)
         <nav class="navbar">
             <a href="/" class="logo">
-                <i class="fa-solid fa-hands-holding-circle"></i> 
-                <span>ELO</span>
+                <img src="{{ asset('assets/EloIcon.png') }}" alt="ELO Logo" class="logo-img">
             </a>
-            
+
             <div class="nav-group">
                 <div class="nav-links">
-                    <a href="/"><i class="fa-solid fa-house-chimney" style="font-size: 13px; margin-right: 5px;"></i> Início</a>
+                    <a href="/"><i class="fa-solid fa-house-chimney" style="font-size: 13px; margin-right: 5px;"></i>
+                        Início</a>
                     <a href="/noticias">Notícias</a>
 
                     {{-- "Causas" só aparece para usuários do tipo responsavel_ong --}}
@@ -283,7 +306,7 @@
     <div class="content {{ $isAuthPage ? 'full-center' : '' }}">
         @if(session('success'))
             <div class="alert-success">
-                <i class="fa-solid fa-circle-check"></i> 
+                <i class="fa-solid fa-circle-check"></i>
                 <div>
                     <strong style="display: block;">Sucesso!</strong>
                     {{ session('success') }}
@@ -305,4 +328,5 @@
     </div>
 
 </body>
+
 </html>
